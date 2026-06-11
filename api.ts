@@ -1,14 +1,15 @@
 import { ITask } from "@/typse/tasks";
+const baseUrl = process.env.BASE_URL;
 
-const baseUrl = "https://simple-flask-todo.onrender.com";
-//TODO use simple_flask_todo (https://github.com/AndreyKhmara/simple_flask_todo)
 export const getAllTodos = async (): Promise<ITask[]> => {
+  console.log('baseUrl???', baseUrl);
   const res = await fetch(`${baseUrl}/todos`, { cache: "no-store" });
   const todos = await res.json();
   return todos;
 };
 
 export const addNewTodo = async (todo: ITask): Promise<ITask> => {
+  console.log('baseUrl!!!', baseUrl);
   const res = await fetch(`${baseUrl}/todos`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
